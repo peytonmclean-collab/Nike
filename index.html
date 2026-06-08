@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKE — Just Do It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --cream: #ede9e1;
+    --orange: #ff4d00;
+    --orange-dim: #cc3d00;
+    --gray: #888;
+    --mid: #2a2a2a;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,77,0,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 60px; height: 60px; border-color: var(--orange); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-size: 2.2rem;
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-right a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 400; opacity: 0.7; transition: opacity 0.2s;
+  }
+  .nav-right a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 12vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 1rem; line-height: 1.7;
+    color: rgba(245,244,240,0.55);
+    max-width: 380px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    border: none; padding: 1rem 2.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 500; cursor: none;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-dim); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,244,240,0.25);
+    padding: 1rem 2.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 400; cursor: none;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-shoe-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 60% 55%, rgba(255,77,0,0.15) 0%, transparent 70%),
+      linear-gradient(135deg, #1a0800 0%, #0a0a0a 100%);
+  }
+  .hero-shoe {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+  .shoe-svg {
+    width: 90%; max-width: 600px;
+    filter: drop-shadow(0 40px 80px rgba(255,77,0,0.3));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-20px) rotate(-6deg); }
+  }
+
+  .hero-number {
+    position: absolute; bottom: 4rem; right: 3rem;
+    font-family: var(--font-display);
+    font-size: 12rem; line-height: 1;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  /* Marquee strip */
+  .marquee-strip {
+    background: var(--orange);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-inner span {
+    font-family: var(--font-display);
+    font-size: 1.1rem; letter-spacing: 0.15em;
+    color: var(--black);
+    margin: 0 3rem;
+  }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* FEATURED PRODUCTS */
+  .section { padding: 8rem 3rem; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 7rem);
+    line-height: 0.9; letter-spacing: -0.02em;
+  }
+  .section-link {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange); text-decoration: none;
+    border-bottom: 1px solid var(--orange);
+    padding-bottom: 2px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .section-link:hover { opacity: 0.7; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .product-card {
+    position: relative; overflow: hidden;
+    background: var(--mid);
+    aspect-ratio: 3/4;
+    cursor: none;
+  }
+  .product-card:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .product-card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card:hover .product-card-bg { transform: scale(1.04); }
+
+  .product-card-bg svg {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .product-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(10,10,10,0.9));
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s;
+  }
+  .product-card:hover .product-card-info { transform: translateY(0); opacity: 1; }
+  .product-card:first-child .product-card-info { opacity: 1; transform: translateY(0); }
+
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 2rem; letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+  .product-sub { font-size: 0.8rem; color: rgba(245,244,240,0.55); margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+  .product-price { font-size: 1.1rem; font-weight: 500; color: var(--orange); }
+
+  .product-badge {
+    position: absolute; top: 1.5rem; left: 1.5rem;
+    background: var(--orange); color: var(--black);
+    font-family: var(--font-mono); font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    font-weight: 500;
+  }
+
+  /* SPLIT SECTION */
+  .split-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    margin: 0 3rem;
+    gap: 1.5px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-left: none; border-right: none;
+  }
+  .split-visual {
+    background: linear-gradient(135deg, #1a0800 0%, #0f0f0f 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 500px;
+  }
+  .split-text {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid rgba(255,255,255,0.06);
+  }
+  .split-eyebrow {
+    font-family: var(--font-mono); font-size: 0.7rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 2rem;
+  }
+  .split-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 4vw, 5.5rem);
+    line-height: 0.9; letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+  .split-body {
+    font-size: 0.95rem; line-height: 1.8;
+    color: rgba(245,244,240,0.5);
+    max-width: 400px; margin-bottom: 3rem;
+  }
+  .split-stats {
+    display: flex; gap: 3rem; margin-bottom: 3rem;
+  }
+  .stat-val {
+    font-family: var(--font-display); font-size: 3.5rem; line-height: 1;
+    color: var(--orange);
+  }
+  .stat-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,244,240,0.4); margin-top: 0.25rem;
+  }
+
+  /* CATEGORIES */
+  .categories { padding: 6rem 3rem; }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+  }
+  .cat-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 2/3; cursor: none;
+    background: var(--mid);
+  }
+  .cat-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .cat-item:hover .cat-bg { transform: scale(1.06); }
+  .cat-label {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+  }
+  .cat-name {
+    font-family: var(--font-display); font-size: 2.2rem;
+    letter-spacing: 0.03em; margin-bottom: 0.5rem;
+  }
+  .cat-count { font-size: 0.75rem; color: rgba(245,244,240,0.5); letter-spacing: 0.1em; }
+
+  /* EDITORIAL STRIP */
+  .editorial {
+    padding: 8rem 3rem;
+    position: relative;
+  }
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5px;
+  }
+  .editorial-card {
+    position: relative; overflow: hidden; cursor: none;
+    background: var(--mid);
+  }
+  .editorial-card:first-child { aspect-ratio: 4/3; }
+  .editorial-card:not(:first-child) { aspect-ratio: 3/4; }
+  .editorial-card-bg { position: absolute; inset: 0; transition: transform 0.5s ease; }
+  .editorial-card:hover .editorial-card-bg { transform: scale(1.04); }
+  .editorial-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(10,10,10,0.85));
+  }
+  .ed-tag {
+    font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 0.75rem;
+  }
+  .ed-title { font-family: var(--font-display); font-size: 2rem; line-height: 0.95; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 5rem 3rem 3rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 5rem;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display); font-size: 5rem;
+    letter-spacing: -0.02em; line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.9rem; color: rgba(245,244,240,0.4);
+    line-height: 1.7; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-family: var(--font-mono); font-size: 0.65rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 1.5rem; font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.75rem; }
+  .footer-col ul li a {
+    color: rgba(245,244,240,0.45); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem;
+  }
+  .footer-legal { font-size: 0.75rem; color: rgba(245,244,240,0.3); letter-spacing: 0.05em; }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,244,240,0.4); text-decoration: none; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .footer-social a:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* MOBILE MENU BUTTON */
+  .menu-btn { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 4rem; }
+    .section { padding: 5rem 1.5rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+    .product-card-info { opacity: 1; transform: translateY(0); }
+    .split-section { grid-template-columns: 1fr; margin: 0 1.5rem; }
+    .split-visual { display: none; }
+    .split-text { padding: 4rem 2rem; border-left: none; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .editorial-grid { grid-template-columns: 1fr; }
+    .editorial-card { aspect-ratio: 4/3 !important; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .footer-brand-name { font-size: 3.5rem; }
+    .categories { padding: 4rem 1.5rem; }
+    .editorial { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">NIKE</a>
+  <ul class="nav-links">
+    <li><a href="#">New &amp; Featured</a></li>
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Women</a></li>
+    <li><a href="#">Kids</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Search</a>
+    <a href="#">Bag (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">SS 2026 — New Arrival</p>
+    <h1 class="hero-title">JUST<br><span>DO</span><br>IT.</h1>
+    <p class="hero-sub">Engineered for those who push beyond. Precision meets purpose in every stitch, every sole, every step.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Shop Now</a>
+      <a href="#" class="btn-ghost">Explore</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-shoe-bg"></div>
+    <div class="hero-shoe">
+      <!-- Stylized shoe SVG -->
+      <svg class="shoe-svg" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="shoeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff4d00;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#cc2200;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#1a0500;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="soleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#333;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#111;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="upperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff6a33;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#881a00;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+
+        <!-- Shadow -->
+        <ellipse cx="370" cy="370" rx="260" ry="22" fill="rgba(255,77,0,0.12)" filter="url(#glow)"/>
+
+        <!-- Sole -->
+        <path d="M80 300 Q100 320 200 330 Q350 340 550 325 Q630 318 650 300 L640 285 Q600 295 520 302 Q350 312 200 305 Q120 300 90 285 Z"
+              fill="url(#soleGrad)" />
+        <!-- Sole detail lines -->
+        <path d="M150 310 L150 330" stroke="#444" stroke-width="1.5" opacity="0.5"/>
+        <path d="M250 315 L250 335" stroke="#444" stroke-width="1.5" opacity="0.5"/>
+        <path d="M350 318 L350 337" stroke="#444" stroke-width="1.5" opacity="0.5"/>
+        <path d="M450 315 L450 332" stroke="#444" stroke-width="1.5" opacity="0.5"/>
+        <path d="M550 308 L550 325" stroke="#444" stroke-width="1.5" opacity="0.5"/>
+
+        <!-- Upper body -->
+        <path d="M90 290 Q120 240 180 200 Q250 155 340 145 Q430 135 510 160 Q570 180 600 220 L620 270 L620 290 Q580 300 460 305 Q300 310 160 300 Z"
+              fill="url(#upperGrad)" />
+
+        <!-- Mesh texture overlay -->
+        <path d="M90 290 Q120 240 180 200 Q250 155 340 145 Q430 135 510 160 Q570 180 600 220 L620 270 L620 290 Q580 300 460 305 Q300 310 160 300 Z"
+              fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"
+              stroke-dasharray="12 8"/>
+
+        <!-- Toe box -->
+        <path d="M90 290 Q100 260 120 240 Q140 225 160 215 Q180 205 200 200 Q180 250 170 285 Q135 290 90 290 Z"
+              fill="#cc3d00" />
+
+        <!-- Heel counter -->
+        <path d="M590 220 Q620 240 625 270 L620 290 Q600 300 580 305 L560 290 Q580 260 585 230 Z"
+              fill="#992b00"/>
+
+        <!-- Collar -->
+        <path d="M500 155 Q550 170 590 200 Q560 185 510 175 Q470 168 500 155 Z"
+              fill="rgba(0,0,0,0.3)"/>
+
+        <!-- Laces area -->
+        <path d="M270 160 Q340 150 410 158 Q430 175 415 195 Q340 185 265 190 Q260 175 270 160 Z"
+              fill="rgba(255,255,255,0.08)"/>
+
+        <!-- Laces -->
+        <line x1="290" y1="165" x2="395" y2="162" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="285" y1="172" x2="400" y2="168" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="280" y1="179" x2="402" y2="175" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="275" y1="186" x2="404" y2="182" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Nike Swoosh -->
+        <path d="M200 260 Q280 210 420 230 Q470 240 490 255 Q450 250 360 258 Q290 265 200 260 Z"
+              fill="rgba(255,255,255,0.9)" filter="url(#glow)"/>
+
+        <!-- Highlights -->
+        <path d="M180 210 Q240 185 320 175" stroke="rgba(255,180,120,0.4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M360 148 Q420 145 480 158" stroke="rgba(255,180,120,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- Midsole -->
+        <path d="M100 293 Q250 304 460 300 L600 285 L640 285 Q630 295 600 300 Q400 315 200 307 Q130 302 90 293 Z"
+              fill="#222"/>
+        <!-- Midsole accent -->
+        <path d="M120 296 Q300 306 520 295" stroke="var(--orange)" stroke-width="1.5" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="hero-number">01</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>AIR MAX</span><span>•</span>
+    <span>JUST DO IT</span><span>•</span>
+    <span>DUNK LOW</span><span>•</span>
+    <span>PEGASUS</span><span>•</span>
+    <span>FORCE 1</span><span>•</span>
+    <span>REACT</span><span>•</span>
+    <span>ZOOM FLY</span><span>•</span>
+    <span>AIR MAX</span><span>•</span>
+    <span>JUST DO IT</span><span>•</span>
+    <span>DUNK LOW</span><span>•</span>
+    <span>PEGASUS</span><span>•</span>
+    <span>FORCE 1</span><span>•</span>
+    <span>REACT</span><span>•</span>
+    <span>ZOOM FLY</span><span>•</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="section-header reveal">
+    <h2 class="section-title">NEW<br>ARRIVALS</h2>
+    <a href="#" class="section-link">View All</a>
+  </div>
+  <div class="products-grid reveal reveal-delay-1">
+    <!-- Card 1: Large -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover">
+          <rect width="400" height="700" fill="#1a0a02"/>
+          <radialGradient id="pg1" cx="50%" cy="60%" r="70%">
+            <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="700" fill="url(#pg1)"/>
+          <!-- Abstract shoe silhouette -->
+          <g transform="translate(40,250) rotate(-15)">
+            <path d="M30 150 Q60 100 130 70 Q200 45 270 55 Q320 65 340 100 L350 140 L340 155 Q280 165 180 165 Q100 162 40 155 Z" fill="#ff4d00" opacity="0.85"/>
+            <path d="M30 155 Q180 170 340 155 L345 165 Q200 180 35 167 Z" fill="#222"/>
+            <path d="M30 150 Q40 130 55 120 Q70 110 80 105 Q75 130 70 150 Z" fill="#cc3d00"/>
+            <path d="M180 55 Q220 50 260 58 Q240 68 180 75 Q180 65 180 55 Z" fill="rgba(255,255,255,0.1)"/>
+            <path d="M100 130 Q160 105 250 115 Q280 122 290 132 Q240 128 160 132 Q130 133 100 130 Z" fill="rgba(255,255,255,0.85)"/>
+          </g>
+          <!-- Large text behind -->
+          <text x="20" y="680" font-size="220" fill="rgba(255,77,0,0.04)" font-family="sans-serif" font-weight="900">AIR</text>
+        </svg>
+      </div>
+      <div class="product-badge">New Drop</div>
+      <div class="product-card-info">
+        <div class="product-name">AIR MAX 2026</div>
+        <div class="product-sub">Men's Running Shoe</div>
+        <div class="product-price">$195</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover">
+          <rect width="400" height="400" fill="#0f0f14"/>
+          <radialGradient id="pg2" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#5533ff" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#0f0f14" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="400" fill="url(#pg2)"/>
+          <g transform="translate(20,180) rotate(-10)">
+            <path d="M20 80 Q50 50 110 35 Q170 22 230 30 Q270 38 285 60 L290 85 L280 95 Q210 102 120 100 Q70 98 25 90 Z" fill="#5533ff" opacity="0.9"/>
+            <path d="M20 90 Q130 108 280 95 L285 104 Q140 118 18 100 Z" fill="#1a1a1a"/>
+            <path d="M60 65 Q120 45 200 55 Q220 60 228 70 Q190 65 110 68 Q80 69 60 65 Z" fill="rgba(255,255,255,0.8)"/>
+          </g>
+          <text x="10" y="390" font-size="160" fill="rgba(85,51,255,0.06)" font-family="sans-serif" font-weight="900">DK</text>
+        </svg>
+      </div>
+      <div class="product-card-info">
+        <div class="product-name">DUNK LOW</div>
+        <div class="product-sub">Unisex Sneaker</div>
+        <div class="product-price">$110</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover">
+          <rect width="400" height="400" fill="#0a1a0a"/>
+          <radialGradient id="pg3" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#00cc44" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#0a1a0a" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="400" fill="url(#pg3)"/>
+          <g transform="translate(20,185) rotate(-10)">
+            <path d="M20 80 Q60 45 130 30 Q200 15 265 28 Q305 40 315 65 L320 88 L310 98 Q240 106 140 104 Q75 102 25 90 Z" fill="#00cc44" opacity="0.85"/>
+            <path d="M20 90 Q140 108 310 98 L315 108 Q150 122 18 100 Z" fill="#111"/>
+            <path d="M70 62 Q140 40 220 52 Q245 60 252 72 Q210 66 130 70 Q95 71 70 62 Z" fill="rgba(255,255,255,0.8)"/>
+          </g>
+          <text x="5" y="390" font-size="150" fill="rgba(0,204,68,0.05)" font-family="sans-serif" font-weight="900">PEG</text>
+        </svg>
+      </div>
+      <div class="product-badge" style="background:#00cc44;color:#000">Limited</div>
+      <div class="product-card-info">
+        <div class="product-name">PEGASUS 42</div>
+        <div class="product-sub">Road Running</div>
+        <div class="product-price">$160</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover">
+          <rect width="400" height="400" fill="#1a1000"/>
+          <radialGradient id="pg4" cx="50%" cy="55%" r="65%">
+            <stop offset="0%" stop-color="#ffaa00" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#1a1000" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="400" fill="url(#pg4)"/>
+          <g transform="translate(18,185) rotate(-12)">
+            <path d="M22 80 Q55 48 120 33 Q190 18 255 28 Q295 38 308 62 L312 86 L302 96 Q235 105 135 103 Q72 101 26 90 Z" fill="#ffaa00" opacity="0.9"/>
+            <path d="M22 90 Q135 108 302 96 L307 106 Q145 122 20 100 Z" fill="#1a1a00"/>
+            <path d="M65 60 Q135 40 215 52 Q238 60 245 72 Q205 66 125 70 Q90 71 65 60 Z" fill="rgba(255,255,255,0.8)"/>
+          </g>
+          <text x="5" y="395" font-size="150" fill="rgba(255,170,0,0.06)" font-family="sans-serif" font-weight="900">AF1</text>
+        </svg>
+      </div>
+      <div class="product-card-info">
+        <div class="product-name">AIR FORCE 1</div>
+        <div class="product-sub">Lifestyle Shoe</div>
+        <div class="product-price">$130</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT SECTION -->
+<div class="split-section">
+  <div class="split-visual">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" style="width:80%;max-width:450px">
+      <defs>
+        <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="300" cy="350" rx="280" ry="280" fill="url(#bgGlow)"/>
+      <!-- Abstract athlete silhouette - running figure -->
+      <g transform="translate(300,350)">
+        <!-- Head -->
+        <circle cx="30" cy="-180" r="28" fill="#ff4d00"/>
+        <!-- Body -->
+        <path d="M30 -152 Q20 -100 0 -60 Q-20 -20 -40 20 L-20 25 Q0 -15 20 -55 Q35 -85 50 -130 Z" fill="#cc3d00"/>
+        <!-- Arms -->
+        <path d="M30 -130 Q80 -100 100 -60 L85 -55 Q65 -90 20 -120 Z" fill="#ff4d00"/>
+        <path d="M15 -120 Q-40 -90 -70 -50 L-58 -42 Q-30 -78 12 -108 Z" fill="#cc3d00"/>
+        <!-- Legs - running position -->
+        <path d="M0 -60 Q30 20 20 80 Q10 110 -10 130 L5 135 Q25 115 38 80 Q52 20 25 -55 Z" fill="#ff4d00"/>
+        <path d="M0 -60 Q-35 10 -50 70 Q-60 110 -45 140 L-30 138 Q-42 110 -33 70 Q-18 10 18 -55 Z" fill="#cc3d00"/>
+        <!-- Shoes -->
+        <path d="M-10 130 Q5 140 35 135 Q40 145 30 148 Q5 152 -15 140 Z" fill="#222"/>
+        <path d="M-45 140 Q-25 148 -5 145 Q-2 155 -12 158 Q-40 162 -55 150 Z" fill="#222"/>
+        <!-- Motion lines -->
+        <path d="M-90 -40 L-130 -35" stroke="rgba(255,77,0,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-85 -20 L-120 -15" stroke="rgba(255,77,0,0.35)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-80 0 L-110 5" stroke="rgba(255,77,0,0.2)" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Circle frame -->
+      <circle cx="300" cy="350" r="240" fill="none" stroke="rgba(255,77,0,0.15)" stroke-width="1"/>
+      <circle cx="300" cy="350" r="260" fill="none" stroke="rgba(255,77,0,0.07)" stroke-width="1" stroke-dasharray="8 4"/>
+    </svg>
+  </div>
+  <div class="split-text reveal">
+    <p class="split-eyebrow">Innovation Lab — 2026</p>
+    <h2 class="split-title">ENGINEERED<br>FOR<br>GREATNESS</h2>
+    <p class="split-body">Our latest React foam technology delivers 30% more energy return than our previous generation, wrapped in a precision-knit upper that moves with you.</p>
+    <div class="split-stats">
+      <div>
+        <div class="stat-val">30%</div>
+        <div class="stat-label">More Energy Return</div>
+      </div>
+      <div>
+        <div class="stat-val">42g</div>
+        <div class="stat-label">Lighter Weight</div>
+      </div>
+    </div>
+    <a href="#" class="btn-primary">Explore Technology</a>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header reveal">
+    <h2 class="section-title">SHOP BY<br>SPORT</h2>
+    <a href="#" class="section-link">All Sports</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-item reveal reveal-delay-1">
+      <div class="cat-bg">
+        <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="300" height="450" fill="#080810"/>
+          <radialGradient id="cg1" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#4455ff" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#080810" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="300" height="450" fill="url(#cg1)"/>
+          <!-- Basketball -->
+          <circle cx="150" cy="160" r="90" fill="#f06020" opacity="0.9"/>
+          <circle cx="150" cy="160" r="90" fill="none" stroke="#c04010" stroke-width="4"/>
+          <path d="M60 160 Q150 130 240 160" fill="none" stroke="#c04010" stroke-width="3"/>
+          <path d="M60 160 Q150 190 240 160" fill="none" stroke="#c04010" stroke-width="3"/>
+          <line x1="150" y1="70" x2="150" y2="250" stroke="#c04010" stroke-width="3"/>
+          <!-- Player silhouette -->
+          <g transform="translate(110,260)">
+            <circle cx="35" cy="0" r="18" fill="rgba(255,255,255,0.15)"/>
+            <path d="M35 18 Q25 50 10 80 Q0 95 5 105 L18 102 Q14 90 22 72 Q32 50 40 20 Z" fill="rgba(255,255,255,0.12)"/>
+            <path d="M35 18 Q48 50 60 80 Q68 95 62 105 L50 102 Q53 90 46 72 Q38 50 32 20 Z" fill="rgba(255,255,255,0.1)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cat-label">
+        <div class="cat-name">BASKETBALL</div>
+        <div class="cat-count">142 products</div>
+      </div>
+    </div>
+
+    <div class="cat-item reveal reveal-delay-2">
+      <div class="cat-bg">
+        <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="300" height="450" fill="#0a0a0a"/>
+          <radialGradient id="cg2" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="300" height="450" fill="url(#cg2)"/>
+          <!-- Running track curve -->
+          <path d="M-20 380 Q150 300 320 380" fill="none" stroke="rgba(255,77,0,0.3)" stroke-width="30"/>
+          <!-- Running figure -->
+          <g transform="translate(150,200)">
+            <circle cx="0" cy="-80" r="22" fill="rgba(255,77,0,0.9)"/>
+            <path d="M0 -58 Q-8 -20 -20 15 Q-30 40 -50 70 L-35 75 Q-15 45 0 20 Q15 -10 20 -50 Z" fill="rgba(255,77,0,0.8)"/>
+            <path d="M0 -58 Q15 -25 30 5 Q45 35 40 70 L55 65 Q55 30 42 0 Q28 -30 12 -52 Z" fill="rgba(255,77,0,0.7)"/>
+            <path d="M0 -50 Q40 -30 60 -5 L52 2 Q30 -18 -4 -38 Z" fill="rgba(255,77,0,0.6)"/>
+            <!-- Motion lines -->
+            <line x1="-80" y1="-10" x2="-50" y2="-12" stroke="rgba(255,77,0,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-75" y1="10" x2="-48" y2="8" stroke="rgba(255,77,0,0.25)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cat-label">
+        <div class="cat-name">RUNNING</div>
+        <div class="cat-count">208 products</div>
+      </div>
+    </div>
+
+    <div class="cat-item reveal reveal-delay-3">
+      <div class="cat-bg">
+        <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="300" height="450" fill="#050a08"/>
+          <radialGradient id="cg3" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#00cc55" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#050a08" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="300" height="450" fill="url(#cg3)"/>
+          <!-- Football -->
+          <ellipse cx="150" cy="170" rx="80" ry="55" fill="#663300" opacity="0.9"/>
+          <ellipse cx="150" cy="170" rx="80" ry="55" fill="none" stroke="#884422" stroke-width="3"/>
+          <line x1="150" y1="115" x2="150" y2="225" stroke="#884422" stroke-width="2"/>
+          <line x1="120" y1="150" x2="180" y2="150" stroke="white" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="115" y1="165" x2="185" y2="165" stroke="white" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="118" y1="180" x2="182" y2="180" stroke="white" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <!-- Field lines -->
+          <line x1="0" y1="350" x2="300" y2="350" stroke="rgba(0,204,85,0.3)" stroke-width="1.5"/>
+          <line x1="0" y1="380" x2="300" y2="380" stroke="rgba(0,204,85,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="cat-label">
+        <div class="cat-name">FOOTBALL</div>
+        <div class="cat-count">95 products</div>
+      </div>
+    </div>
+
+    <div class="cat-item reveal reveal-delay-1">
+      <div class="cat-bg">
+        <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="300" height="450" fill="#0a0808"/>
+          <radialGradient id="cg4" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#ff2244" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0a0808" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="300" height="450" fill="url(#cg4)"/>
+          <!-- Training weights / gym -->
+          <rect x="70" y="140" width="160" height="35" rx="17" fill="#ff2244" opacity="0.85"/>
+          <rect x="40" y="130" width="40" height="55" rx="8" fill="#cc1133"/>
+          <rect x="220" y="130" width="40" height="55" rx="8" fill="#cc1133"/>
+          <rect x="20" y="145" width="25" height="30" rx="6" fill="#991122"/>
+          <rect x="255" y="145" width="25" height="30" rx="6" fill="#991122"/>
+          <!-- Dumbbell shadow -->
+          <ellipse cx="150" cy="200" rx="120" ry="8" fill="rgba(0,0,0,0.5)"/>
+          <!-- Small details -->
+          <rect x="75" y="280" width="60" height="8" rx="4" fill="rgba(255,34,68,0.25)"/>
+          <rect x="165" y="280" width="60" height="8" rx="4" fill="rgba(255,34,68,0.25)"/>
+        </svg>
+      </div>
+      <div class="cat-label">
+        <div class="cat-name">TRAINING</div>
+        <div class="cat-count">175 products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="editorial">
+  <div class="section-header reveal">
+    <h2 class="section-title">STORIES</h2>
+    <a href="#" class="section-link">Nike Journal</a>
+  </div>
+  <div class="editorial-grid">
+    <div class="editorial-card reveal">
+      <div class="editorial-card-bg">
+        <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="700" height="500" fill="#0a0505"/>
+          <radialGradient id="eg1" cx="40%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#0a0505" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="700" height="500" fill="url(#eg1)"/>
+          <text x="20" y="480" font-size="400" fill="rgba(255,77,0,0.04)" font-family="sans-serif" font-weight="900">GT</text>
+          <!-- Abstract composition lines -->
+          <line x1="0" y1="0" x2="700" y2="500" stroke="rgba(255,77,0,0.06)" stroke-width="1"/>
+          <line x1="700" y1="0" x2="0" y2="500" stroke="rgba(255,77,0,0.04)" stroke-width="1"/>
+          <circle cx="350" cy="220" r="150" fill="none" stroke="rgba(255,77,0,0.1)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="editorial-card-content">
+        <div class="ed-tag">Athlete Story</div>
+        <h3 class="ed-title">THE MARATHON<br>MINDSET</h3>
+      </div>
+    </div>
+    <div class="editorial-card reveal reveal-delay-1">
+      <div class="editorial-card-bg">
+        <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="400" height="700" fill="#050a14"/>
+          <radialGradient id="eg2" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#3366ff" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#050a14" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="700" fill="url(#eg2)"/>
+          <text x="-20" y="680" font-size="280" fill="rgba(51,102,255,0.05)" font-family="sans-serif" font-weight="900">NK</text>
+        </svg>
+      </div>
+      <div class="editorial-card-content">
+        <div class="ed-tag">Design</div>
+        <h3 class="ed-title">FORM<br>FOLLOWS<br>FAST</h3>
+      </div>
+    </div>
+    <div class="editorial-card reveal reveal-delay-2">
+      <div class="editorial-card-bg">
+        <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="400" height="700" fill="#0a0505"/>
+          <radialGradient id="eg3" cx="50%" cy="55%" r="55%">
+            <stop offset="0%" stop-color="#ff4d00" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#0a0505" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="400" height="700" fill="url(#eg3)"/>
+          <!-- Concentric circles -->
+          <circle cx="200" cy="300" r="80" fill="none" stroke="rgba(255,77,0,0.15)" stroke-width="1"/>
+          <circle cx="200" cy="300" r="130" fill="none" stroke="rgba(255,77,0,0.08)" stroke-width="1"/>
+          <circle cx="200" cy="300" r="180" fill="none" stroke="rgba(255,77,0,0.04)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="editorial-card-content">
+        <div class="ed-tag">Community</div>
+        <h3 class="ed-title">RUN<br>TOGETHER</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">NIKE</div>
+      <p class="footer-tagline">Born in Oregon. Built for everyone. Just doing it since 1964.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Clothing</a></li>
+        <li><a href="#">Equipment</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sports</h4>
+      <ul>
+        <li><a href="#">Running</a></li>
+        <li><a href="#">Basketball</a></li>
+        <li><a href="#">Football</a></li>
+        <li><a href="#">Training</a></li>
+        <li><a href="#">Yoga</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Order Status</a></li>
+        <li><a href="#">Shipping &amp; Delivery</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Nike</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">Investors</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-legal">© 2026 Nike, Inc. All Rights Reserved. This is a design concept, not an official Nike website.</p>
+    <div class="footer-social">
+      <a href="#">IG</a>
+      <a href="#">TW</a>
+      <a href="#">YT</a>
+      <a href="#">TK</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Parallax on hero shoe
+  document.addEventListener('mousemove', e => {
+    const shoe = document.querySelector('.shoe-svg');
+    if (!shoe) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 12;
+    const y = (e.clientY / window.innerHeight - 0.5) * 8;
+    shoe.style.transform = `translateY(${y}px) rotate(${-8 + x * 0.3}deg)`;
+  });
+</script>
+</body>
+</html>
